@@ -1,0 +1,103 @@
+# Guia React (Prático) — Projeto atual
+
+## 1) O que já está bom no seu projeto
+- Estrutura base com `App`, `Header`, `Main`, `Footer`
+- Separação inicial de componentes
+- Uso de `.map()` em lista
+
+---
+
+## 2) Conceitos importantes para aprender agora
+
+### 2.1 Componentes funcionais
+Cada componente deve ter uma responsabilidade única.
+- `Header`: topo e navegação
+- `Main`: conteúdo principal
+- `Footer`: rodapé
+
+### 2.2 Props (com TypeScript)
+Props permitem componentes reutilizáveis.
+Exemplo mental: `Card` recebe `title` e renderiza.
+
+### 2.3 Estado (`useState`)
+Use estado para dados que mudam na tela:
+- contador
+- filtro de lista
+- input controlado
+
+### 2.4 Efeitos (`useEffect`)
+Use para:
+- buscar API
+- sincronizar com localStorage
+- subscriptions
+
+### 2.5 Renderização de listas
+Sempre usar `key` única e estável.
+Evite índice como key quando a lista pode mudar de ordem.
+
+### 2.6 Estrutura sugerida de pastas
+- `src/components`
+- `src/pages`
+- `src/types`
+- `src/hooks`
+- `src/services`
+
+---
+
+## 3) Boas práticas de senior
+1. Tipar tudo que for público (props, retorno, handlers).
+2. Componentes pequenos e previsíveis.
+3. Nomes claros (`CardList`, `CardItem`, `MainContent`).
+4. Evitar lógica complexa dentro do JSX.
+5. Extrair lógica repetida para função/hook.
+6. Commits pequenos e objetivos.
+
+---
+
+## 4) Lista de exercícios (usando seus arquivos atuais)
+
+## Nível 1 — Base
+1. No `Main`, transformar `cards` em array tipado:
+   - criar `type Card = { id: number; title: string }`
+2. Mostrar também descrição em cada card.
+3. Estilizar cards com classe CSS.
+
+## Nível 2 — Componentização
+4. Criar componente `Card.tsx` e passar props.
+5. No `Main`, trocar `<div>` por `<Card ... />`.
+6. No `App`, usar componentes com tags auto-fechadas (`<Header />`).
+
+## Nível 3 — Estado e interação
+7. Adicionar botão “Adicionar Card”.
+8. Adicionar input para filtrar cards por título.
+9. Adicionar botão para remover card por `id`.
+
+## Nível 4 — Persistência
+10. Salvar cards no `localStorage`.
+11. Carregar cards ao iniciar com `useEffect`.
+12. Criar botão “Resetar lista”.
+
+## Nível 5 — Qualidade
+13. Criar tipos em `src/types/card.ts`.
+14. Criar teste para renderização da lista de cards.
+15. Criar teste para filtro funcionando.
+
+---
+
+## 5) Meta de estudo (7 dias)
+- Dia 1: Props + tipagem
+- Dia 2: `useState`
+- Dia 3: `useEffect`
+- Dia 4: Componentização (`Card`)
+- Dia 5: Filtro e remoção
+- Dia 6: localStorage
+- Dia 7: testes básicos
+
+---
+
+## 6) Critério de “feito certo”
+- Sem erro de TypeScript
+- Componentes reutilizáveis
+- Código legível sem comentários excessivos
+- Lista com `key` estável
+- Pelo menos 1 teste passando
